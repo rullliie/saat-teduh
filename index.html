@@ -1,245 +1,56 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Jurnal Saat Teduh</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f5f3ec"><title>Saat Teduh Journal</title>
 <style>
-:root{--bg:#faf8f3;--card:#fff;--tx:#2a2622;--mut:#7a746b;--line:#e8e3d9;--acc:#8a6a2f;--soft:#f4efe3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1814;--card:#23201b;--tx:#ece7dd;--mut:#a39c90;--line:#35312a;--acc:#d9b56a;--soft:#2b2720;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#1a1814;--card:#23201b;--tx:#ece7dd;--mut:#a39c90;--line:#35312a;--acc:#d9b56a;--soft:#2b2720;color-scheme:dark}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 Georgia,"Times New Roman",serif}
-.w{max-width:720px;margin:0 auto;padding:14px}
-h1{font-size:20px;margin:0}h2{font-size:15px;margin:0 0 8px;color:var(--acc)}
-.top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:10px}
-.st{font:13px system-ui,sans-serif;color:var(--mut)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
-button,input,textarea{font:15px system-ui,-apple-system,sans-serif;color:var(--tx);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 11px}
-button{cursor:pointer}button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
-button.ai{background:var(--soft);border-color:var(--line);color:var(--acc);margin-top:6px}
-button:disabled{opacity:.5}
-input,textarea{width:100%}
-textarea{font-family:Georgia,serif;line-height:1.5;resize:vertical}
-label{display:block;font:12px system-ui,sans-serif;color:var(--mut);margin:8px 0 3px}
-.nav{display:flex;gap:6px;align-items:center;margin-bottom:10px}
-.nav input{flex:1;text-align:center}
-.date{font-size:18px;font-weight:700;margin:0 0 2px}
-.row{display:flex;gap:8px}.row>*{flex:1}
-.ck{display:flex;align-items:center;gap:9px;padding:6px 2px;font:15px system-ui,sans-serif}
-.ck input{width:20px;height:20px;accent-color:var(--acc);flex:none}
-.ck span{flex:1}.ck button{padding:0 8px;border:0;background:none;color:var(--mut)}
-.bar{height:6px;background:var(--soft);border-radius:4px;overflow:hidden;margin:4px 0 8px}
-.bar i{display:block;height:100%;background:var(--acc);width:0}
-.h{padding:9px 2px;border-bottom:1px solid var(--line);cursor:pointer;font:14px system-ui,sans-serif}
-.h b{display:block}.h span{color:var(--mut);font-size:13px}
-img.pv{max-width:100%;max-height:260px;border-radius:10px;margin-top:8px;display:block}
-.mut{font:13px system-ui,sans-serif;color:var(--mut)}
-[hidden]{display:none!important}
-</style>
-</head>
-<body>
-<div class="w">
-<div class="top"><h1>🕊️ Jurnal Saat Teduh</h1><span class="st" id="streak"></span></div>
-
-<div class="nav"><button id="pv">‹</button><input type="date" id="dt"><button id="nx">›</button><button id="td">Hari ini</button></div>
-
-<div class="card">
-  <p class="date" id="dl"></p>
-  <label>Bacaan hari ini (mis. Mazmur 23)</label><input id="fRef">
-  <label>Ayat kunci</label><textarea id="fKey" rows="2"></textarea>
-  <label>Unggah file saat teduh (.txt, .md, atau foto). Kolom akan terisi otomatis.</label>
-  <input type="file" id="up" accept=".txt,.md,text/plain,image/*">
-  <img class="pv" id="img" hidden alt="Foto saat teduh"><button id="rmImg" hidden style="margin-top:6px">Hapus foto</button>
-  <label>Isi / teks saat teduh (tempel atau hasil unggah)</label><textarea id="fSrc" rows="5"></textarea>
-  <button class="ai" id="auto">✨ Isi semua kolom otomatis</button><p class="mut" id="amsg"></p>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+:root{--bg:#f5f3ec;--paper:#fffefa;--ink:#303831;--muted:#858b80;--line:#e8e7dd;--green:#587661;--green-dark:#405e49;--sage:#e8eee5;--sage2:#f1f5ee;--cream:#f7f0df;--shadow:0 8px 26px rgba(52,65,52,.055);--nav-h:72px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:18px}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;-webkit-font-smoothing:antialiased}button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #9db69e;outline-offset:2px}.app{width:min(100%,680px);margin:0 auto;padding:env(safe-area-inset-top) 16px calc(var(--nav-h) + 28px)}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:18px 2px 14px;gap:12px}.brand{display:flex;align-items:center;gap:11px;min-width:0}.brand-mark{width:44px;height:44px;border-radius:16px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:22px;flex:none}.brand h1{font:700 22px 'Playfair Display',serif;margin:0;line-height:1.1}.brand p{margin:4px 0 0;color:var(--muted);font-size:11px}.top-actions{display:flex;gap:7px}.icon-btn{width:42px;height:42px;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--green-dark);font-size:17px}.date-card{background:var(--paper);border:1px solid var(--line);border-radius:19px;padding:15px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:var(--shadow)}.date-meta{display:flex;align-items:center;gap:11px;min-width:0}.date-icon{width:40px;height:40px;border-radius:13px;background:var(--sage);display:grid;place-items:center;font-size:19px}.date-text small{display:block;color:var(--muted);font-size:10px;margin-bottom:3px}.date-text strong{font-size:14px;font-weight:700}.date-input{width:42px;height:42px;opacity:.01;position:absolute;right:0;top:0;cursor:pointer}.date-picker-wrap{position:relative;width:42px;height:42px;flex:none}.date-picker-wrap button{width:42px;height:42px;border:1px solid var(--line);border-radius:13px;background:#fff;color:var(--green-dark);font-size:18px}.section{margin-top:15px;scroll-margin-top:16px}.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#e7eee5,#f5f0e2);border:1px solid #e1e8dc;border-radius:22px;padding:21px 20px}.eyebrow{font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:var(--green);font-weight:700}.hero h2{font:700 25px 'Playfair Display',serif;line-height:1.18;margin:8px 0}.hero p{font-size:12px;line-height:1.65;color:#69766a;margin:0;max-width:440px}.hero-deco{position:absolute;right:14px;bottom:9px;font-size:48px;opacity:.13;transform:rotate(-18deg)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:17px;box-shadow:var(--shadow)}.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.card-title{font-size:14px;font-weight:700;margin:0;display:flex;align-items:center;gap:8px}.card-title span{font-size:17px}.muted{font-size:10px;color:var(--muted)}.progress-top{display:flex;align-items:center;justify-content:space-between;margin:3px 0 9px}.progress-top strong{font-size:12px}.progress-track{height:8px;background:#edf0e9;border-radius:20px;overflow:hidden}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#78947b,#54735d);border-radius:20px;transition:width .2s}.progress-caption{font-size:10px;color:var(--muted);margin-top:7px}.checks{display:grid;gap:2px;margin-top:12px}.check{display:flex;align-items:center;gap:11px;padding:10px 2px;font-size:12px;min-height:43px}.check input{appearance:none;width:21px;height:21px;border:1.5px solid #cbd5c9;border-radius:7px;background:#fff;margin:0;flex:none;display:grid;place-items:center}.check input:checked{background:var(--green);border-color:var(--green)}.check input:checked:after{content:'✓';color:#fff;font-size:14px;font-weight:700}.check:has(input:checked) span{text-decoration:line-through;color:var(--muted)}
+.field{display:grid;gap:7px;margin:0 0 14px}.field:last-child{margin-bottom:0}.field label{font-size:11px;font-weight:700;color:#667064}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:13px;background:#fff;padding:13px 13px;color:var(--ink);font-size:13px;min-height:46px;outline:none}.field textarea{resize:vertical;line-height:1.65;min-height:100px}.field textarea.tall{min-height:135px}.field input:focus,.field textarea:focus,.field select:focus{border-color:#9bb29c;box-shadow:0 0 0 3px #58766112}.field input::placeholder,.field textarea::placeholder{color:#adb1a8}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:10px}.upload{background:#f8faf6;border:1.5px dashed #cbd7c9;border-radius:15px;padding:15px;text-align:center;margin-bottom:15px}.upload .upload-icon{font-size:22px}.upload strong{display:block;font-size:12px;margin:5px 0}.upload p{font-size:10px;line-height:1.5;color:var(--muted);margin:0 0 10px}.upload input{max-width:100%;font-size:11px}.file-status{font-size:10px;color:var(--muted);margin-top:8px;text-align:left;overflow-wrap:anywhere}.generate-card{background:var(--sage2);border:1px solid #dfe8dc;border-radius:18px;padding:16px}.generate-card p{font-size:11px;line-height:1.6;color:#718071;margin:0 0 13px}.btn{min-height:44px;border:1px solid var(--line);border-radius:13px;background:#fff;color:var(--ink);padding:11px 14px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:7px}.btn.primary{background:var(--green);border-color:var(--green);color:white}.btn.soft{background:var(--sage);border-color:#dfe8dc;color:var(--green-dark)}.btn.danger{color:#995e55}.btn-row{display:flex;gap:8px;flex-wrap:wrap}.btn-row .btn{flex:1}.helper{font-size:10px;line-height:1.55;color:var(--muted);margin-top:10px}.save-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 2px 0}.saved{font-size:10px;color:var(--muted)}.toast{position:fixed;z-index:20;left:50%;bottom:calc(var(--nav-h) + 18px + env(safe-area-inset-bottom));transform:translate(-50%,12px);opacity:0;pointer-events:none;background:#2f4033;color:#fff;padding:11px 16px;border-radius:12px;font-size:12px;box-shadow:0 8px 25px #0002;transition:.2s;white-space:nowrap;max-width:calc(100vw - 30px)}.toast.show{opacity:1;transform:translate(-50%,0)}
+.bottom-nav{position:fixed;z-index:10;bottom:0;left:0;right:0;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:rgba(255,254,250,.95);backdrop-filter:blur(14px);border-top:1px solid #e7e7dd;display:flex;justify-content:center}.nav-inner{width:min(100%,560px);display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.nav-link{border:0;background:transparent;color:#92988e;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;border-radius:13px;font-size:10px;font-weight:600}.nav-link .nav-icon{font-size:19px;line-height:1.2}.nav-link.active{color:var(--green-dark);background:var(--sage)}.subsection{margin-top:17px}.subsection:first-child{margin-top:0}.subsection h3{font-size:12px;margin:0 0 10px}.hidden{display:none!important}.empty-note{font-size:11px;color:var(--muted)}
+@media(min-width:600px){.app{padding-top:22px}.topbar{padding-top:10px}.hero{padding:26px}.hero h2{font-size:29px}.card{padding:20px}.section{margin-top:18px}}
+@media(max-width:360px){.app{padding-left:11px;padding-right:11px}.brand h1{font-size:20px}.brand p{font-size:10px}.two-col{grid-template-columns:1fr}.hero h2{font-size:23px}.card{padding:15px}}
+</style></head>
+<body><div class="app">
+<header class="topbar"><div class="brand"><div class="brand-mark">✦</div><div><h1>Saat Teduh Journal</h1><p>Ruang kecil untuk dekat dengan Tuhan ♡</p></div></div><div class="top-actions"><button class="icon-btn" id="exportDay" aria-label="Export jurnal harian" title="Export jurnal">↧</button><button class="icon-btn" id="backup" aria-label="Backup seluruh jurnal" title="Backup semua jurnal">▣</button></div></header>
+<div class="date-card"><div class="date-meta"><div class="date-icon">🗓️</div><div class="date-text"><small>JURNAL HARI INI</small><strong id="dateLabel">Memuat tanggal…</strong></div></div><div class="date-picker-wrap"><button type="button" aria-label="Pilih tanggal">⌄</button><input class="date-input" type="date" id="date" aria-label="Pilih tanggal jurnal"></div></div>
+<section class="section" id="home"><div class="hero"><div class="eyebrow">Your daily devotional</div><h2>Pelan-pelan. Hadir. Dengar.</h2><p>Gak harus selalu punya jawaban besar. Baca firman, jujur di hadapan Tuhan, lalu lihat apa yang bisa kamu bawa ke dalam hari ini.</p><div class="hero-deco">🌿</div></div></section>
+<section class="section card" id="checklist"><div class="card-head"><h2 class="card-title"><span>☑️</span> Checklist hari ini</h2><span class="muted" id="progressCount">0 / 5</span></div><div class="progress-top"><strong>Ritme saat teduhku</strong><span class="muted" id="progressPercent">0%</span></div><div class="progress-track"><div class="progress-fill" id="progress"></div></div><div class="progress-caption" id="progressText">Satu langkah kecil juga berarti.</div><div class="checks"><label class="check"><input type="checkbox" data-check="quiet"><span>Menenangkan diri & berdoa</span></label><label class="check"><input type="checkbox" data-check="read"><span>Membaca firman Tuhan</span></label><label class="check"><input type="checkbox" data-check="reflect"><span>Merenungkan & mencatat</span></label><label class="check"><input type="checkbox" data-check="pray"><span>Berdoa dengan jujur</span></label><label class="check"><input type="checkbox" data-check="live"><span>Membawa satu hal ke hari ini</span></label></div></section>
+<section class="section card" id="materials"><div class="card-head"><h2 class="card-title"><span>📖</span> Materi & ayat</h2><span class="muted">Bacaan hari ini</span></div><div class="upload"><div class="upload-icon">📎</div><strong>Tambahkan materi saat teduh</strong><p>Upload TXT, MD, atau HTML. Untuk PDF, salin teksnya lalu tempel di kolom materi.</p><input type="file" id="file" accept=".txt,.md,.html,.pdf,text/plain,text/markdown,text/html"><div class="file-status" id="fileStatus">Belum ada file yang dimuat.</div></div><div class="field"><label for="title">Judul / tema</label><input id="title" placeholder="Contoh: Tuhan tetap memegang tanganku"></div><div class="two-col"><div class="field"><label for="verse">Ayat / referensi Alkitab</label><input id="verse" placeholder="Yesaya 41:13"></div><div class="field"><label for="translation">Terjemahan</label><select id="translation"><option>TB</option><option>AYT</option><option>BIMK</option><option>Catatan pribadi</option></select></div></div><div class="field"><label for="source">Isi materi / ayat / catatan sumber</label><textarea id="source" class="tall" placeholder="Paste materi saat teduh, ayat, atau catatan dari bacaan hari ini..."></textarea></div></section>
+<section class="section card" id="reflection"><div class="card-head"><h2 class="card-title"><span>🌱</span> Memahami & merenungkan</h2></div><div class="field"><label for="meaning">Menurutku, apa maksud bacaan hari ini?</label><textarea id="meaning" placeholder="Tulis pemahamanmu sendiri atau tempel hasil penjelasan..."></textarea></div><div class="field"><label for="god">Apa yang aku pelajari tentang Tuhan?</label><textarea id="god" placeholder="Karakter Tuhan, janji-Nya, atau cara Dia bekerja..."></textarea></div><div class="field"><label for="self">Apa yang bacaan ini tunjukkan tentang diriku?</label><textarea id="self" placeholder="Sikap, ketakutan, kebiasaan, atau hal yang perlu aku perhatikan..."></textarea></div><div class="field"><label for="reflection">Renungan — apa yang relevan untuk hidupku sekarang?</label><textarea id="reflection" class="tall" placeholder="Hubungkan bacaan dengan situasi nyata yang sedang kamu jalani..."></textarea></div><div class="field"><label for="step">Satu langkah kecil yang bisa kulakukan hari ini</label><textarea id="step" placeholder="Tulis tindakan yang praktis dan realistis..."></textarea></div>
+<div class="generate-card"><div class="card-head" style="margin-bottom:8px"><h3 class="card-title"><span>✨</span> Generate renungan RTV</h3></div><p>Susun prompt sesuai materi dan catatanmu, lalu kirim ke Boo/ChatGPT untuk mendapatkan penjelasan dan renungan.</p><div class="field"><label for="focus">Fokus generate</label><select id="focus"><option value="full">Paket lengkap: makna, renungan, doa, aplikasi</option><option value="meaning">Jelaskan maksud bacaan</option><option value="reflection">Renungan mode RTV</option><option value="prayer">Doa personal</option><option value="questions">Pertanyaan refleksi</option></select></div><div class="field"><label for="style">Nuansa</label><select id="style"><option>Hangat & sederhana</option><option>Jujur dan reflektif</option><option>Praktis sehari-hari</option><option>Pelan dan menenangkan</option></select></div><div class="btn-row"><button class="btn primary" id="generate">✨ Generate prompt RTV</button><button class="btn soft" id="copy">Copy prompt</button></div><div class="field" style="margin-top:13px"><label for="prompt">Prompt siap dikirim ke Boo / AI</label><textarea id="prompt" class="tall" placeholder="Tekan Generate prompt RTV, lalu copy prompt ini ke ChatGPT."></textarea></div><div class="helper">Catatan: GitHub Pages tidak menjalankan AI secara langsung. Setelah mendapat hasil dari AI, tempel hasilnya ke kolom makna, renungan, atau doa di atas.</div></div></section>
+<section class="section card" id="prayer"><div class="card-head"><h2 class="card-title"><span>🙏</span> Doa & hal yang kusyukuri</h2></div><div class="field"><label for="prayer">Doa hari ini</label><textarea id="prayer" class="tall" placeholder="Tuhan, hari ini aku mau bercerita tentang..."></textarea></div><div class="field"><label for="gratitude">Hal yang aku syukuri hari ini</label><textarea id="gratitude" placeholder="Hal sederhana apa yang patut aku syukuri hari ini?"></textarea></div><div class="field"><label for="surrender">Hal yang ingin kuserahkan kepada Tuhan</label><textarea id="surrender" placeholder="Apa yang sedang memenuhi pikiran atau hatiku?"></textarea></div><div class="field"><label for="extra">Catatan bebas</label><textarea id="extra" placeholder="Apa pun yang ingin aku catat setelah saat teduh..."></textarea></div></section>
+<div class="save-row"><span class="saved" id="savedLabel">Autosave aktif di perangkat ini.</span><button class="btn primary" id="save">Simpan jurnal</button></div><div class="btn-row" style="margin-top:12px"><button class="btn" id="restore">Import backup</button><button class="btn danger" id="clear">Kosongkan tanggal ini</button><input type="file" id="restoreFile" accept="application/json,.json" class="hidden"></div>
 </div>
-
-<div class="card">
-  <h2>Maksud saat teduh hari ini</h2>
-  <textarea id="fExp" rows="5" placeholder="Tulis sendiri, atau minta bantuan di bawah."></textarea>
-  <button class="ai" data-k="exp">✨ Bantu jelaskan maksudnya</button>
-  <label>Renungan</label><textarea id="fRen" rows="5" placeholder="Apa yang Tuhan katakan lewat bacaan ini?"></textarea>
-  <button class="ai" data-k="q">✨ Beri pertanyaan pemantik</button>
-  <label>Aplikasi: apa yang akan kulakukan hari ini?</label><input id="fApp">
-  <label>Doa</label><textarea id="fDoa" rows="5"></textarea>
-  <button class="ai" data-k="doa">✨ Bantu susun doa</button>
-  <p class="mut" id="msg"></p>
-  <p class="mut">Tombol ✨ mengirim teks di atas ke Claude lewat API key-mu. Hasilnya draf awal, cocokkan dengan Alkitab-mu sendiri.</p>
-</div>
-
-<div class="card">
-  <h2>Checklist hari ini</h2>
-  <div class="bar"><i id="pb"></i></div>
-  <div id="cl"></div>
-  <div class="row" style="margin-top:8px"><input id="nc" placeholder="Tambah item checklist"><button id="ac" style="flex:none">Tambah</button></div>
-</div>
-
-<div class="card">
-  <h2>Riwayat</h2>
-  <input id="q" placeholder="Cari di riwayat...">
-  <div id="hs"></div>
-  <div class="row" style="margin-top:10px" id="dlRow"><button id="dAll">Unduh semua (.json)</button><button id="dDay">Unduh hari ini (.txt)</button></div>
-  <p class="mut">Data tersimpan di browser ini saja. Unduh secara berkala untuk cadangan.</p>
-</div>
-
-<div class="card">
-  <h2>Pengaturan</h2>
-  <label>API key Anthropic (untuk tombol ✨)</label><input id="aK" type="password" placeholder="sk-ant-...">
-  <p class="mut">Key tersimpan di browser ini saja. Pakai key khusus dengan batas pengeluaran. Biaya API terpisah dari langganan Claude.</p>
-  <h2 style="margin-top:14px">Sinkron GitHub (opsional)</h2>
-  <div class="row"><div><label>Repo data (pemilik/nama)</label><input id="gR" placeholder="username/saat-teduh-data"></div><div><label>Branch</label><input id="gB"></div></div>
-  <label>Token GitHub</label><input id="gT" type="password" placeholder="github_pat_...">
-  <div class="row" style="margin-top:8px"><button class="pri" id="gSave">Simpan ke GitHub</button><button id="gLoad">Muat dari GitHub</button></div>
-  <p class="mut" id="gm"></p>
-  <p class="mut">Pakai repo PRIVAT untuk data, karena isinya pribadi. Foto tidak ikut disinkron.</p>
-</div>
-</div>
-
+<nav class="bottom-nav" aria-label="Navigasi utama"><div class="nav-inner"><a class="nav-link active" href="#home" data-nav="home"><span class="nav-icon">⌂</span>Beranda</a><a class="nav-link" href="#reflection" data-nav="reflection"><span class="nav-icon">☼</span>Refleksi</a><a class="nav-link" href="#prayer" data-nav="prayer"><span class="nav-icon">♡</span>Doa</a><a class="nav-link" href="#materials" data-nav="materials"><span class="nav-icon">▤</span>Materi</a></div></nav><div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
-const $=s=>document.querySelector(s),KEY="saat-teduh-v1";
-const HR=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"],BL=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
-const ds=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-const pd=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
-const uid=()=>Math.random().toString(36).slice(2,8);
-const TODAY=ds(new Date());let cur=TODAY;
-let D=(()=>{try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&r.items&&r.days)return r}catch(e){}
-  return{items:[{id:"a",t:"Baca bacaan hari ini"},{id:"b",t:"Catat ayat kunci"},{id:"c",t:"Tulis renungan"},{id:"d",t:"Berdoa"},{id:"e",t:"Terapkan hari ini"}],days:{}}})();
-const FL={fRef:"ref",fKey:"key",fSrc:"src",fExp:"exp",fRen:"ren",fApp:"app",fDoa:"doa"};
-const say=t=>{$("#msg").textContent=t||"";$("#amsg").textContent=t||""};
-function persist(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){say("Penyimpanan penuh atau diblokir. Unduh cadangan dulu.")}}
-const day=()=>D.days[cur]||(D.days[cur]={chk:{}});
-const done=s=>{const d=D.days[s];return D.items.length>0&&!!d&&D.items.every(i=>d.chk&&d.chk[i.id])};
-const prog=s=>{const d=D.days[s];return d&&d.chk?D.items.filter(i=>d.chk[i.id]).length:0};
-
-function streak(){let n=0,d=pd(TODAY);if(!done(TODAY))d.setDate(d.getDate()-1);
-  while(done(ds(d))){n++;d.setDate(d.getDate()-1)}$("#streak").textContent=n?"🔥 "+n+" hari berturut-turut":""}
-function load(){
-  const d=D.days[cur]||{},x=pd(cur);
-  $("#dt").value=cur;$("#dl").textContent=HR[x.getDay()]+", "+x.getDate()+" "+BL[x.getMonth()]+" "+x.getFullYear();
-  for(const k in FL)$("#"+k).value=d[FL[k]]||"";
-  $("#img").hidden=$("#rmImg").hidden=!d.img;if(d.img)$("#img").src=d.img;
-  say();renderCl();hist();streak();
-}
-function renderCl(){
-  const d=D.days[cur]||{},c=d.chk||{};
-  $("#cl").innerHTML="";
-  D.items.forEach(i=>{const r=document.createElement("div");r.className="ck";
-    const cb=document.createElement("input");cb.type="checkbox";cb.checked=!!c[i.id];
-    cb.onchange=()=>{day().chk=day().chk||{};day().chk[i.id]=cb.checked;persist();bar();streak();hist()};
-    const sp=document.createElement("span");sp.textContent=i.t;
-    const x=document.createElement("button");x.textContent="✕";x.title="Hapus item";
-    x.onclick=()=>{D.items=D.items.filter(z=>z.id!==i.id);persist();renderCl();streak();hist()};
-    r.append(cb,sp,x);$("#cl").append(r)});
-  bar();
-}
-function bar(){const n=D.items.length;$("#pb").style.width=(n?prog(cur)/n*100:0)+"%"}
-function hist(){
-  const q=$("#q").value.toLowerCase(),box=$("#hs");box.innerHTML="";
-  Object.keys(D.days).sort().reverse().forEach(s=>{const d=D.days[s];
-    const txt=[d.ref,d.key,d.src,d.exp,d.ren,d.app,d.doa].filter(Boolean).join(" ");
-    if(!txt&&!prog(s))return;if(q&&!txt.toLowerCase().includes(q))return;
-    const x=pd(s),e=document.createElement("div");e.className="h";
-    const b=document.createElement("b");b.textContent=HR[x.getDay()]+", "+x.getDate()+" "+BL[x.getMonth()].slice(0,3)+" "+x.getFullYear();
-    const sp=document.createElement("span");sp.textContent=(d.ref||"Tanpa bacaan")+" · "+prog(s)+"/"+D.items.length+(done(s)?" ✓":"");
-    e.append(b,sp);e.onclick=()=>{cur=s;load();scrollTo({top:0,behavior:"smooth"})};box.append(e)});
-  if(!box.children.length)box.innerHTML='<p class="mut">Belum ada riwayat.</p>';
-}
-for(const k in FL)$("#"+k).addEventListener("input",e=>{day()[FL[k]]=e.target.value;persist();hist();});
-$("#q").oninput=hist;
-const go=n=>{const x=pd(cur);x.setDate(x.getDate()+n);cur=ds(x);load()};
-$("#pv").onclick=()=>go(-1);$("#nx").onclick=()=>go(1);$("#td").onclick=()=>{cur=TODAY;load()};
-$("#dt").onchange=e=>{if(e.target.value){cur=e.target.value;load()}};
-$("#ac").onclick=()=>{const t=$("#nc").value.trim();if(!t)return;D.items.push({id:uid(),t});$("#nc").value="";persist();renderCl()};
-$("#nc").onkeydown=e=>{if(e.key==="Enter")$("#ac").click()};
-
-// upload + isi otomatis
-const toCanvas=(f,max)=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),im=new Image();
-  im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");
-    c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c)};
-  im.onerror=()=>no();im.src=u});
-const PROMPT=t=>"Kamu membantu jurnal saat teduh Kristen. Baca materi saat teduh berikut (foto dan/atau teks). Kembalikan HANYA JSON valid tanpa markdown dengan kunci: ref (judul atau nats bacaan, mis. Kejadian 3:15), key (ayat kunci persis seperti tertulis), src (transkripsi isi bacaan lengkap apa adanya), exp (penjelasan maksud dalam bahasa Indonesia sederhana dan hangat: konteks singkat, pesan utama, satu kalimat inti; maksimal 150 kata), ren (pertanyaan refleksi: pakai persis yang ada di materi bila ada, kalau tidak ada buat 3 pertanyaan), app (satu kalimat aplikasi praktis untuk hari ini), doa (pakai doa yang ada di materi bila ada, kalau tidak buat draf doa 60-100 kata yang berakhir dengan Amin.). Kalau ada bagian yang tidak terbaca, isi string kosong dan jangan mengarang.\n\nTeks tambahan:\n"+(t||"(tidak ada, baca dari foto)");
-const AK=()=>$("#aK").value.trim();
-async function claudeAsk(prompt,blob){
-  if(!AK())throw{code:"nokey"};
-  const content=[];
-  if(blob){const b=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(String(f.result).split(",")[1]);f.readAsDataURL(blob)});
-    content.push({type:"image",source:{type:"base64",media_type:"image/jpeg",data:b}})}
-  content.push({type:"text",text:prompt});
-  const r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":AK(),"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},body:JSON.stringify({model:"claude-sonnet-5-5",max_tokens:2000,messages:[{role:"user",content}]})});
-  if(!r.ok)throw{code:r.status===401?"badkey":r.status===429?"rate_limited":"http"};
-  return(await r.json()).content.filter(x=>x.type==="text").map(x=>x.text).join("");
-}
-const errMsg=e=>e&&e.code==="nokey"?"Isi API key Anthropic di bagian Pengaturan dulu.":e&&e.code==="badkey"?"API key ditolak. Cek lagi key-nya.":e&&e.code==="rate_limited"?"Terlalu sering, coba lagi sebentar lagi.":"Gagal memproses. Cek koneksi dan API key, lalu coba lagi.";
-async function autoFill(blob,dd){
-  const d=D.days[dd]||{};
-  if(!blob&&!d.src){say("Belum ada isi untuk diproses. Unggah file atau tempel teks dulu.");return}
-  const btn=$("#auto");btn.disabled=true;say("Claude sedang membaca dan mengisi kolom...");
-  try{const m=(await claudeAsk(PROMPT(d.src),blob)).match(/\{[\s\S]*\}/);if(!m)throw{code:"fmt"};
-    const r=JSON.parse(m[0]),t=D.days[dd]=D.days[dd]||{chk:{}};
-    for(const k of["ref","key","src","exp","ren","app","doa"])if(r&&typeof r[k]==="string"&&r[k].trim()&&!(t[k]||"").trim())t[k]=r[k].trim();
-    persist();if(cur===dd)load();hist();say("Selesai. Hanya kolom yang kosong yang diisi. Cek dan edit seperlunya.")}
-  catch(e){say(errMsg(e))}
-  finally{btn.disabled=false}
-}
-$("#up").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const dd=cur;
-  if(f.type.startsWith("image/")){let c;try{c=await toCanvas(f,2400)}catch(x){say("Foto tidak bisa dibaca.");return}
-    const k=Math.min(1,900/Math.max(c.width,c.height)),m=document.createElement("canvas");m.width=Math.round(c.width*k);m.height=Math.round(c.height*k);m.getContext("2d").drawImage(c,0,0,m.width,m.height);
-    (D.days[dd]=D.days[dd]||{chk:{}}).img=m.toDataURL("image/jpeg",.72);persist();if(cur===dd)load();
-    c.toBlob(b=>autoFill(b,dd),"image/jpeg",.85)}
-  else if(/\.(txt|md)$/i.test(f.name)||f.type==="text/plain"){const t=(await f.text()).slice(0,20000),x=D.days[dd]=D.days[dd]||{chk:{}};
-    x.src=(x.src?x.src+"\n\n":"")+t;persist();if(cur===dd)load();autoFill(null,dd)}
-  else say("Format ini belum bisa dibaca. Salin teksnya ke kolom isi, atau unggah foto halamannya.");
-};
-$("#auto").onclick=async()=>{const d=D.days[cur]||{};let b=null;if(!d.src&&d.img)b=await (await fetch(d.img)).blob();autoFill(b,cur)};
-$("#rmImg").onclick=()=>{delete day().img;persist();load()};
-
-// AI
-const P={
- exp:d=>"Aku sedang saat teduh (konteks Kristen). Jelaskan maksud bacaan ini dalam bahasa Indonesia yang sederhana dan hangat: (1) konteks singkat, (2) pesan utamanya, (3) satu kalimat inti. Maksimal 180 kata, tanpa markdown berat. Jangan menambah klaim yang tidak ada di teks; kalau teks kurang jelas, katakan apa adanya.\n\nBacaan: "+(d.ref||"-")+"\nAyat kunci: "+(d.key||"-")+"\nIsi/catatan:\n"+(d.src||"(lihat foto jika ada)"),
- q:d=>"Aku sedang saat teduh (konteks Kristen). Buat 3 pertanyaan renungan pribadi yang jujur dan tidak menggurui, dalam bahasa Indonesia, berdasarkan bacaan ini. Tulis berupa daftar bernomor dengan awalan 'Pertanyaan pemantik:'.\n\nBacaan: "+(d.ref||"-")+"\nAyat kunci: "+(d.key||"-")+"\nPenjelasan: "+(d.exp||"-")+"\nIsi:\n"+(d.src||"-"),
- doa:d=>"Bantu aku menyusun draf doa pribadi dalam bahasa Indonesia sehari-hari, sudut pandang 'aku', hangat dan tulus, 80-120 kata, berdasarkan saat teduh ini. Tutup dengan 'Amin.' Tanpa markdown.\n\nBacaan: "+(d.ref||"-")+"\nPenjelasan: "+(d.exp||"-")+"\nRenungan: "+(d.ren||"-")+"\nAplikasi: "+(d.app||"-")};
-const T={exp:"fExp",q:"fRen",doa:"fDoa"};
-document.querySelectorAll("button.ai[data-k]").forEach(b=>b.onclick=async()=>{
-  const k=b.dataset.k,d=D.days[cur]||{},dd=cur;
-  if(!(d.ref||d.key||d.src||d.img||d.exp||d.ren)){say("Isi bacaan, ayat kunci, atau teks saat teduh dulu.");return}
-  b.disabled=true;say("Meminta bantuan Claude...");
-  try{let blob=null;if(!d.src&&d.img)blob=await(await fetch(d.img)).blob();
-    const txt=(await claudeAsk(P[k](d),blob)).trim(),x=D.days[dd]=D.days[dd]||{chk:{}},f=FL[T[k]],base=x[f]?x[f].trimEnd()+"\n\n":"";
-    x[f]=base+txt;persist();if(cur===dd)$("#"+T[k]).value=x[f];hist();say("")}
-  catch(e){say(errMsg(e))}
-  finally{b.disabled=false}
-});
-
-// unduh
-const save=(n,t,m)=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:m}));a.download=n;document.body.append(a);a.click();a.remove()};
-$("#dAll").onclick=()=>save("saat-teduh-cadangan.json",JSON.stringify(D,null,2),"application/json");
-$("#dDay").onclick=()=>{const d=D.days[cur]||{};
-  save("saat-teduh-"+cur+".txt",["Tanggal: "+$("#dl").textContent,"Bacaan: "+(d.ref||""),"Ayat kunci: "+(d.key||""),"","MAKSUD\n"+(d.exp||""),"","RENUNGAN\n"+(d.ren||""),"","APLIKASI\n"+(d.app||""),"","DOA\n"+(d.doa||"")].join("\n"),"text/plain")};
-
-// pengaturan + GitHub
-const CF=(()=>{try{return JSON.parse(localStorage.getItem("st-cfg"))||{}}catch(e){return{}}})();
-$("#aK").value=CF.ak||"";$("#gR").value=CF.repo||"";$("#gB").value=CF.br||"main";$("#gT").value=CF.tk||"";
-const saveCfg=()=>{try{localStorage.setItem("st-cfg",JSON.stringify({ak:$("#aK").value.trim(),repo:$("#gR").value.trim(),br:$("#gB").value.trim()||"main",tk:$("#gT").value.trim()}))}catch(e){}};
-["aK","gR","gB","gT"].forEach(i=>$("#"+i).addEventListener("change",saveCfg));
-const gsay=t=>$("#gm").textContent=t||"";
-const br=()=>$("#gB").value.trim()||"main";
-const api=()=>"https://api.github.com/repos/"+$("#gR").value.trim()+"/contents/saat-teduh.json";
-const hdr=()=>({Authorization:"Bearer "+$("#gT").value.trim(),Accept:"application/vnd.github+json"});
-const b64e=s=>btoa(String.fromCharCode(...new TextEncoder().encode(s)));
-const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,"")),c=>c.charCodeAt(0)));
-$("#gLoad").onclick=async()=>{saveCfg();gsay("Memuat...");
-  try{const r=await fetch(api()+"?ref="+encodeURIComponent(br()),{headers:hdr()});if(!r.ok)throw new Error(r.status);
-    const d=JSON.parse(b64d((await r.json()).content));if(!d||!Array.isArray(d.items)||!d.days)throw new Error("format");
-    D.items=d.items;for(const k in d.days){const img=(D.days[k]||{}).img;D.days[k]=Object.assign({},d.days[k]);if(img)D.days[k].img=img}
-    persist();load();gsay("Berhasil dimuat dari GitHub.")}catch(e){gsay("Gagal memuat ("+e.message+"). Cek repo, branch, dan token.")}};
-$("#gSave").onclick=async()=>{saveCfg();gsay("Menyimpan...");
-  try{const g=await fetch(api()+"?ref="+encodeURIComponent(br()),{headers:hdr()});if(!g.ok&&g.status!==404)throw new Error(g.status);
-    const sha=g.ok?(await g.json()).sha:undefined,days={};for(const k in D.days){const{img,...r}=D.days[k];days[k]=r}
-    const r=await fetch(api(),{method:"PUT",headers:hdr(),body:JSON.stringify({message:"Update saat teduh",content:b64e(JSON.stringify({items:D.items,days},null,2)),branch:br(),sha})});
-    if(!r.ok)throw new Error(r.status);gsay("Tersimpan ke GitHub (foto tidak ikut).")}catch(e){gsay("Gagal menyimpan ("+e.message+"). Cek izin token (Contents: read & write).")}};
-if(CF.repo&&CF.tk&&!Object.keys(D.days).length)$("#gLoad").onclick();
-load();
-</script>
-</body>
-</html>
+(()=>{
+'use strict';
+const fieldIds=['title','verse','translation','source','meaning','god','self','reflection','step','prayer','gratitude','surrender','extra','prompt'];
+const checks=[...document.querySelectorAll('[data-check]')],dateEl=document.getElementById('date'),key=d=>'saatTeduhJournal:'+d;let saveTimer,toastTimer,activeDate='';
+const $=id=>document.getElementById(id);
+function localDate(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function readForm(){const data={};fieldIds.forEach(id=>data[id]=$(id).value);data.checks={};checks.forEach(c=>data.checks[c.dataset.check]=c.checked);return data}
+function applyForm(data={}){fieldIds.forEach(id=>$(id).value=data[id]??'');checks.forEach(c=>c.checked=!!data.checks?.[c.dataset.check]);updateProgress()}
+function toast(message){const el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2300)}
+function updateDateLabel(){const d=new Date(dateEl.value+'T12:00:00');$('dateLabel').textContent=d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+function updateProgress(){const n=checks.filter(c=>c.checked).length,p=n/checks.length*100;$('progress').style.width=p+'%';$('progressCount').textContent=n+' / '+checks.length;$('progressPercent').textContent=Math.round(p)+'%';$('progressText').textContent=n===5?'Selesai! Terima kasih sudah menyediakan waktu.':n===0?'Mulai dari satu langkah kecil hari ini.':`${n} dari 5 langkah selesai. Lanjut pelan-pelan, ya.`}
+function save(show=false){try{localStorage.setItem(key(activeDate||dateEl.value),JSON.stringify(readForm()));$('savedLabel').textContent='Tersimpan otomatis · '+new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});if(show)toast('Jurnal berhasil disimpan')}catch(e){$('savedLabel').textContent='Penyimpanan gagal — ruang perangkat mungkin penuh.';toast('Gagal menyimpan. Coba backup data lama.')}}
+function scheduleSave(){clearTimeout(saveTimer);saveTimer=setTimeout(()=>save(),350);updateProgress()}
+function load(){clearTimeout(saveTimer);activeDate=dateEl.value;let data={};try{data=JSON.parse(localStorage.getItem(key(activeDate))||'{}')}catch(e){toast('Data jurnal tidak dapat dibaca')}applyForm(data);updateDateLabel();$('savedLabel').textContent='Jurnal tanggal ini · tersimpan di perangkat'}
+function download(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function exportDay(){save();const d=readForm(),lines=[`SAAT TEDUH JOURNAL`,`Tanggal: ${dateEl.value}`,`Tema: ${d.title||'-'}`,`Ayat: ${d.verse||'-'} (${d.translation||'-'})`,'','MATERI',d.source||'-','','MEMAHAMI FIRMAN',`Makna: ${d.meaning||'-'}`,`Yang kupelajari tentang Tuhan: ${d.god||'-'}`,`Refleksi diri: ${d.self||'-'}`,`Renungan: ${d.reflection||'-'}`,`Langkah hari ini: ${d.step||'-'}`,'','DOA & SYUKUR',`Doa: ${d.prayer||'-'}`,`Syukur: ${d.gratitude||'-'}`,`Kuserahkan: ${d.surrender||'-'}`,`Catatan: ${d.extra||'-'}`,'','CHECKLIST',...checks.map(c=>`${c.checked?'[x]':'[ ]'} ${c.parentElement.innerText.trim()}`)];download(`saat-teduh-${dateEl.value}.txt`,lines.join('\n'),'text/plain;charset=utf-8');toast('Jurnal harian diexport')}
+function allEntries(){const entries={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('saatTeduhJournal:')){try{entries[k.slice('saatTeduhJournal:'.length)]=JSON.parse(localStorage.getItem(k))}catch(e){}}}return entries}
+function backup(){save();download('backup-jurnal-saat-teduh.json',JSON.stringify({app:'Saat Teduh Journal',version:2,exportedAt:new Date().toISOString(),entries:allEntries()},null,2),'application/json');toast('Backup seluruh jurnal diunduh')}
+function makePrompt(){const v=readForm(),focus=$('focus').value;const focusText={full:'Buat paket lengkap: memahami bacaan, hal yang kupelajari tentang Tuhan, refleksi diri, renungan RTV, satu langkah praktis hari ini, dan doa.',meaning:'Jelaskan maksud bacaan dengan konteks Alkitab yang memadai.',reflection:'Buat renungan personal dengan gaya RTV yang natural dan relevan.',prayer:'Bantu susun doa personal yang sederhana dan jujur.',questions:'Buat beberapa pertanyaan refleksi yang membantu aku memahami bacaan dan meresponsnya.'}[focus];return `Bantu aku menjalani saat teduh berdasarkan materi berikut. Jangan mengarang konteks atau menyatakan makna ayat tanpa dasar. Bedakan konteks Alkitab, interpretasi, dan aplikasi. Jika informasi kurang, katakan dengan jujur. Jangan memaksakan kesimpulan yang tidak didukung teks.\n\nMODE RTV (Rully Talking Voice): gunakan bahasa Indonesia sederhana, hangat, conversational, jujur, dan lugas; seperti ngobrol langsung dengan satu orang. Tidak menggurui, tidak terasa seperti artikel/AI, tidak klise, dan tidak memaksakan motivational closing. Alur natural: ide/observasi → ngobrol langsung → contoh relevan (jangan mengarang pengalaman nyata; contoh hipotetis boleh ditandai) → refleksi/opini → selesai dengan tenang. Hindari gaya khotbah berlebihan.\n\nTanggal: ${dateEl.value}\nTema: ${v.title}\nAyat: ${v.verse} (${v.translation})\nMateri sumber:\n${v.source}\n\nFokus: ${focusText}\nNuansa: ${$('style').value}\n\nCatatan pribadiku:\nYang kupelajari tentang Tuhan: ${v.god}\nRefleksi tentang diriku: ${v.self}\nSyukurku: ${v.gratitude}\nYang ingin kuserahkan: ${v.surrender}\nCatatan lain: ${v.extra}\n\nTolong jangan menganggap tahu isi hati Tuhan atau memberi janji spesifik yang tidak tertulis dalam Alkitab. Doa harus personal, jujur, sederhana, dan tidak puitis berlebihan.`}
+async function copyPrompt(){const p=$('prompt').value||makePrompt();$('prompt').value=p;try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(p);else{const el=$('prompt');el.focus();el.select();if(!document.execCommand('copy'))throw new Error('copy failed')}toast('Prompt berhasil dicopy')}catch(e){toast('Prompt sudah dibuat. Tekan lama teks untuk menyalin.')}}
+function importBackup(file){const reader=new FileReader();reader.onload=()=>{try{const obj=JSON.parse(reader.result);if(!obj.entries||typeof obj.entries!=='object')throw new Error('format');if(!confirm('Import akan menggabungkan data backup dengan jurnal di perangkat ini. Jika tanggal sama, data backup akan menggantikan data yang ada. Lanjutkan?'))return;let count=0;Object.entries(obj.entries).forEach(([day,data])=>{if(/^\d{4}-\d{2}-\d{2}$/.test(day)&&data&&typeof data==='object'){localStorage.setItem(key(day),JSON.stringify(data));count++}});load();toast(`${count} jurnal berhasil diimport`)}catch(e){toast('File backup tidak valid atau tidak bisa dibaca')}};reader.readAsText(file)}
+dateEl.value=localDate();load();
+fieldIds.forEach(id=>$(id).addEventListener('input',scheduleSave));checks.forEach(c=>c.addEventListener('change',scheduleSave));dateEl.addEventListener('change',()=>{clearTimeout(saveTimer);save();activeDate=dateEl.value;load()});$('save').addEventListener('click',()=>save(true));$('backup').addEventListener('click',backup);$('exportDay').addEventListener('click',exportDay);$('generate').addEventListener('click',()=>{$('prompt').value=makePrompt();scheduleSave();toast('Prompt RTV siap dibuat')});$('copy').addEventListener('click',copyPrompt);$('file').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;if(f.name.toLowerCase().endsWith('.pdf')){$('fileStatus').textContent=`PDF dipilih: ${f.name}. Pembaca PDF belum tersedia; salin teks PDF lalu tempel ke kolom materi.`;toast('PDF dipilih — salin teksnya ke materi');return}try{$('source').value=await f.text();$('fileStatus').textContent=`File dimuat: ${f.name}`;scheduleSave();toast('Materi berhasil dimuat')}catch(err){toast('File gagal dibaca')}});$('clear').addEventListener('click',()=>{if(confirm('Kosongkan semua catatan dan checklist untuk tanggal ini?')){applyForm({});save(true)}});$('restore').addEventListener('click',()=>$('restoreFile').click());$('restoreFile').addEventListener('change',e=>{const f=e.target.files?.[0];if(f)importBackup(f);e.target.value=''});
+document.querySelectorAll('[data-nav]').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('[data-nav]').forEach(x=>x.classList.toggle('active',x===a))}));
+const sections=['home','reflection','prayer','materials'];if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('active',a.dataset.nav===entry.target.id))}})},{rootMargin:'-25% 0px -60% 0px'});sections.forEach(id=>observer.observe($(id)))}
+window.addEventListener('beforeunload',()=>{clearTimeout(saveTimer);save()});
+})();
+</script></body></html>
