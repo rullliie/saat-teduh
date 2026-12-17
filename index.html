@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Jurnal Saat Teduh (dengan panduan)</title>
-<meta name="claude:search" content="Jurnal saat teduh harian dengan panduan 3 langkah untuk pemula: Lihat, Pahami, Terapkan, plus doa, checklist, streak, riwayat, dan cadangan unduhan. Mirip devotional journal.">
+<meta name="claude:search" content="Jurnal saat teduh harian dengan panduan 3 langkah untuk pemula: Lihat, Pahami, Terapkan, plus doa, checklist, streak, dan unduhan PDF. Mirip devotional journal.">
 <style>
 :root{--bg:#faf8f3;--card:#fff;--tx:#2a2622;--mut:#7a746b;--line:#e8e3d9;--acc:#8a6a2f;--soft:#f4efe3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1814;--card:#23201b;--tx:#ece7dd;--mut:#a39c90;--line:#35312a;--acc:#d9b56a;--soft:#2b2720;color-scheme:dark}}
@@ -32,8 +32,6 @@ label{display:block;font:12px system-ui,sans-serif;color:var(--mut);margin:8px 0
 .ck span{flex:1}.ck button{padding:0 8px;border:0;background:none;color:var(--mut)}
 .bar{height:6px;background:var(--soft);border-radius:4px;overflow:hidden;margin:4px 0 8px}
 .bar i{display:block;height:100%;background:var(--acc);width:0}
-.h{padding:9px 2px;border-bottom:1px solid var(--line);cursor:pointer;font:14px system-ui,sans-serif}
-.h b{display:block}.h span{color:var(--mut);font-size:13px}
 img.pv{max-width:100%;max-height:260px;border-radius:10px;margin-top:8px;display:block}
 .mut{font:13px system-ui,sans-serif;color:var(--mut)}
 ul.q{margin:0 0 8px;padding-left:18px;font:14px/1.5 system-ui,sans-serif;color:var(--mut)}
@@ -95,16 +93,14 @@ details p{margin:6px 0;font:14px/1.5 system-ui,sans-serif;color:var(--mut)}
 </div>
 
 <div class="card">
-  <h2>Riwayat</h2>
-  <input id="q" placeholder="Cari di riwayat...">
-  <div id="hs"></div>
-  <div class="row" style="margin-top:10px" id="dlRow"><button id="dAll">Unduh semua (.json)</button><button id="dDay">Unduh hari ini (.txt)</button></div>
-  <label>Pulihkan dari cadangan (.json)</label><input type="file" id="imp" accept=".json,application/json">
+  <h2>Unduh PDF</h2>
+  <div class="row"><button id="pHari">PDF hari ini</button><button id="pSemua">PDF semua catatan</button></div>
   <p class="mut msg"></p>
-  <p class="mut">Data tersimpan di browser ini saja. Kalau ganti HP atau data browser terhapus, catatanmu hilang, jadi unduh cadangan secara berkala.</p>
+  <p class="mut">Catatan tersimpan di browser ini saja. Unduh PDF secara berkala sebagai arsip. PDF tidak bisa dimasukkan kembali ke aplikasi, jadi kalau data browser terhapus, catatan di aplikasi ikut hilang.</p>
 </div>
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 const $=s=>document.querySelector(s),KEY="saat-teduh-pandu-v1";
 const HR=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"],BL=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
@@ -128,34 +124,23 @@ function load(){
   $("#dt").value=cur;$("#dl").textContent=HR[x.getDay()]+", "+x.getDate()+" "+BL[x.getMonth()]+" "+x.getFullYear();
   for(const k in FL)$("#"+k).value=d[FL[k]]||"";
   $("#img").hidden=$("#rmImg").hidden=!d.img;if(d.img)$("#img").src=d.img;
-  say();renderCl();hist();streak();
+  say();renderCl();streak();
 }
 function renderCl(){
   const d=D.days[cur]||{},c=d.chk||{};
   $("#cl").innerHTML="";
   D.items.forEach(i=>{const r=document.createElement("div");r.className="ck";
     const cb=document.createElement("input");cb.type="checkbox";cb.checked=!!c[i.id];
-    cb.onchange=()=>{day().chk=day().chk||{};day().chk[i.id]=cb.checked;persist();bar();streak();hist()};
+    cb.onchange=()=>{day().chk=day().chk||{};day().chk[i.id]=cb.checked;persist();bar();streak()};
     const sp=document.createElement("span");sp.textContent=i.t;
     const x=document.createElement("button");x.textContent="✕";x.title="Hapus item";
-    x.onclick=()=>{D.items=D.items.filter(z=>z.id!==i.id);persist();renderCl();streak();hist()};
+    x.onclick=()=>{D.items=D.items.filter(z=>z.id!==i.id);persist();renderCl();streak()};
     r.append(cb,sp,x);$("#cl").append(r)});
   bar();
 }
 function bar(){const n=D.items.length;$("#pb").style.width=(n?prog(cur)/n*100:0)+"%"}
-function hist(){
-  const q=$("#q").value.toLowerCase(),box=$("#hs");box.innerHTML="";
-  Object.keys(D.days).sort().reverse().forEach(s=>{const d=D.days[s];
-    const txt=[d.ref,d.key,d.src,d.lihat,d.ktx,d.exp,d.ren,d.app,d.doa].filter(Boolean).join(" ");
-    if(!txt&&!prog(s))return;if(q&&!txt.toLowerCase().includes(q))return;
-    const x=pd(s),e=document.createElement("div");e.className="h";
-    const b=document.createElement("b");b.textContent=HR[x.getDay()]+", "+x.getDate()+" "+BL[x.getMonth()].slice(0,3)+" "+x.getFullYear();
-    const sp=document.createElement("span");sp.textContent=(d.ref||"Tanpa bacaan")+" · "+prog(s)+"/"+D.items.length+(done(s)?" ✓":"");
-    e.append(b,sp);e.onclick=()=>{cur=s;load();scrollTo({top:0,behavior:"smooth"})};box.append(e)});
-  if(!box.children.length)box.innerHTML='<p class="mut">Belum ada riwayat.</p>';
-}
-for(const k in FL)$("#"+k).addEventListener("input",e=>{day()[FL[k]]=e.target.value;persist();hist();});
-$("#q").oninput=hist;
+for(const k in FL)$("#"+k).addEventListener("input",e=>{day()[FL[k]]=e.target.value;persist();});
+
 const go=n=>{const x=pd(cur);x.setDate(x.getDate()+n);cur=ds(x);load()};
 $("#pv").onclick=()=>go(-1);$("#nx").onclick=()=>go(1);$("#td").onclick=()=>{cur=TODAY;load()};
 $("#dt").onchange=e=>{if(e.target.value){cur=e.target.value;load()}};
@@ -174,19 +159,31 @@ $("#up").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)re
     x.src=(x.src?x.src+"\n\n":"")+t;persist();if(cur===dd)load()}
   else say("Format ini belum bisa dibaca. Salin teksnya ke kolom isi, atau unggah foto halamannya.");
 };
-$("#imp").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
-  try{const d=JSON.parse(await f.text());if(!d||!Array.isArray(d.items)||typeof d.days!=="object")throw 0;
-    D.items=d.items;for(const k in d.days){const img=(D.days[k]||{}).img;D.days[k]=Object.assign({},d.days[k]);if(!D.days[k].img&&img)D.days[k].img=img}
-    persist();load();say("Cadangan berhasil dipulihkan.")}catch(x){say("File cadangan tidak valid.")}};
-$("#kdoa").onclick=()=>{const t=$("#fDoa");if(t.value.trim())return;t.value="Tuhan, terima kasih karena ...\n\nAku mengaku ...\n\nTolong aku ...\n\nAmin.";day().doa=t.value;persist();hist()};
+$("#kdoa").onclick=()=>{const t=$("#fDoa");if(t.value.trim())return;t.value="Tuhan, terima kasih karena ...\n\nAku mengaku ...\n\nTolong aku ...\n\nAmin.";day().doa=t.value;persist()};
 $("#rmImg").onclick=()=>{delete day().img;persist();load()};
 
-// unduh
-const save=(n,t,m)=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:m}));a.download=n;document.body.append(a);a.click();a.remove()};
-$("#dAll").onclick=()=>save("saat-teduh-cadangan.json",JSON.stringify(D,null,2),"application/json");
-$("#dDay").onclick=()=>{const d=D.days[cur]||{};
-  save("saat-teduh-"+cur+".txt",["Tanggal: "+$("#dl").textContent,"Bacaan: "+(d.ref||""),"Ayat kunci: "+(d.key||""),"","YANG TERTULIS\n"+(d.lihat||""),"","KONTEKS\n"+(d.ktx||""),"","PESAN UTAMA\n"+(d.exp||""),"","PENERAPAN\n"+(d.ren||""),"","LANGKAH KECIL\n"+(d.app||""),"","DOA\n"+(d.doa||"")].join("\n"),"text/plain")};
-
+// unduh PDF
+const SEC=d=>[["Bacaan",d.ref],["Ayat kunci",d.key],["Isi bacaan",d.src],["Langkah 1 · Lihat: yang tertulis",d.lihat],["Langkah 2 · Pahami: konteks",d.ktx],["Pesan utama",d.exp],["Langkah 3 · Terapkan",d.ren],["Langkah kecil hari ini",d.app],["Doa",d.doa]];
+const filled=k=>{const d=D.days[k]||{};return SEC(d).some(a=>a[1]&&String(a[1]).trim())||prog(k)>0};
+function pdfFor(dates){
+  const doc=new window.jspdf.jsPDF({unit:"pt",format:"a4"}),W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight(),M=48,LW=W-2*M;let y=M;
+  const clean=t=>String(t||"").replace(/[^\n\u0020-\u00FF\u2013\u2014\u2018\u2019\u201C\u201D\u2026]/g,"");
+  const para=(t,z,b,g)=>{doc.setFont("helvetica",b?"bold":"normal");doc.setFontSize(z);
+    for(const l of doc.splitTextToSize(clean(t),LW)){if(y+z*1.4>H-M){doc.addPage();y=M}doc.text(l,M,y+z);y+=z*1.4}y+=g||0};
+  dates.forEach((s,n)=>{if(n){doc.addPage();y=M}
+    const d=D.days[s]||{},x=pd(s);
+    para(HR[x.getDay()]+", "+x.getDate()+" "+BL[x.getMonth()]+" "+x.getFullYear(),16,true,8);
+    SEC(d).forEach(a=>{if(a[1]&&String(a[1]).trim()){para(a[0],10,true,1);para(a[1],11,false,9)}});
+    para("Checklist",10,true,1);D.items.forEach(it=>para((d.chk&&d.chk[it.id]?"[x] ":"[ ] ")+it.t,11,false,0))});
+  return doc}
+async function savePdf(doc,name){const blob=doc.output("blob");
+  try{if(window.claude&&claude.use){const dl=await claude.use("downloads");if(dl){await dl.save({filename:name,data:blob});return}}}catch(e){say("Unduhan dibatalkan.");return}
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove()}
+const mk=(dates,name)=>{if(!window.jspdf){say("Pustaka PDF belum termuat. Cek koneksi lalu coba lagi.");return}
+  if(!dates.length){say("Belum ada catatan untuk diunduh.");return}
+  try{savePdf(pdfFor(dates),name)}catch(e){say("Gagal membuat PDF.")}};
+$("#pHari").onclick=()=>mk(filled(cur)?[cur]:[],"saat-teduh-"+cur+".pdf");
+$("#pSemua").onclick=()=>mk(Object.keys(D.days).sort().filter(filled),"saat-teduh-semua.pdf");
 load();
 </script>
 </body>
